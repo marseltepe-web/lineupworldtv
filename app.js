@@ -208,7 +208,11 @@
     side.list = state.channels.filter(c => c.country === side.code && (!f || c.key.includes(f)) && (!state.onlyWorking || working(c)))
       .map((c, i) => [rank(c), i, c]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
     side.shown = 0;
-    el.countries.innerHTML = `<p class="side-count">${esc(t('nCh', { n: side.list.length }))}</p>`;
+    // Başka bir ülke adı yazılırsa o ülkeleri de göster (ör. Çin kanalı açıkken "Almanya")
+    const cm = f ? [...state.countries.values()].filter(co => co.n && co.code !== side.code && countryMatches(co.code, f))
+      .sort((x, y) => countryRank(x.code, f) - countryRank(y.code, f)).slice(0, 8) : [];
+    el.countries.innerHTML = cm.map(co => `<button data-c="${esc(co.code)}"><span class="fl">${flagImg(co.code)}</span><span class="nm">${esc(countryLabel(co.code))}</span><span class="n">${state.onlyWorking ? (co.w ?? co.n) : co.n}</span></button>`).join('')
+      + (side.list.length || !cm.length ? `<p class="side-count">${esc(t('nCh', { n: side.list.length }))}</p>` : '');
     appendSide();
   }
   function sideRow(c) {
@@ -274,7 +278,7 @@
     let list;
     if (state.view === 'fav') list = state.channels.filter(c => state.fav.has(c.id));
     else if (state.view === 'recent') list = state.recent.map(id => state.byId.get(id)).filter(Boolean);
-    else list = baseList();
+    else list = state.q.trim() ? state.channels : baseList(); // arama tüm dünyada yapılır
     if (state.cat !== 'all') list = list.filter(c => c.cats.includes(state.cat));
     if (state.lang !== 'all') list = list.filter(c => c.langs.includes(state.lang));
     const q = state.q.trim().toLocaleLowerCase(I.lang);
@@ -315,7 +319,7 @@
     const next = state.list.slice(state.shown, state.shown + PAGE);
     el.grid.insertAdjacentHTML('beforeend', next.map((c, i) => card(c, state.shown + i + 1)).join(''));
     state.shown += next.length;
-    const w = state.view === 'fav' ? t('wFav') : state.view === 'recent' ? t('wRecent') : state.country === 'ALL' ? t('wWorld') : t('wIn', { c: countryLabel(state.country) });
+    const w = state.view === 'fav' ? t('wFav') : state.view === 'recent' ? t('wRecent') : (state.country === 'ALL' || state.q.trim()) ? t('wWorld') : t('wIn', { c: countryLabel(state.country) });
     el.count.textContent = t('cnt', { n: state.list.length, w }) + (state.hidden ? ' · ' + t('hiddenN', { n: state.hidden }) : '');
     if (!state.list.length) el.grid.innerHTML = `<p class="empty">${esc(state.view === 'fav' ? t('emptyFav') : state.view === 'recent' ? t('emptyRecent') : t('emptySearch'))}</p>`;
   }

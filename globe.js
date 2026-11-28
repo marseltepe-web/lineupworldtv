@@ -237,7 +237,7 @@
     const f = byCode.get(code); if (!f) return;
     const target = [-f.center[0], -f.center[1] * 0.85, 0];
     const start = rot.slice(); start[0] = target[0] + ((start[0] - target[0] + 540) % 360) - 180; // kısa yoldan dön
-    anim = { t0: performance.now(), ms, ip: e => start.map((v, i) => v + (target[i] - v) * e), z0: zoom, z1: f.dot ? Math.max(zoom, 1.6) : zoom };
+    anim = { t0: performance.now(), ms, ip: e => start.map((v, i) => v + (target[i] - v) * e), z0: zoom, z1: zoom }; // seçince büyütme yok
   }
 
   // ---------- Seçim kartı ----------
@@ -292,7 +292,7 @@
     if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, p);
     if (pinch && ptrs.size === 2) {
       const [a, b] = [...ptrs.values()];
-      zoom = Math.max(0.7, Math.min(4, pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); return;
+      return; // iki parmakla büyütme kapalı; yalnızca + ve − düğmeleri
     }
     if (drag) {
       const dx = p[0] - drag.last[0], dy = p[1] - drag.last[1];
@@ -327,7 +327,6 @@
   cv.addEventListener('pointerup', up);
   cv.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); drag = null; pinch = null; cv.classList.remove('drag'); });
   cv.addEventListener('pointerleave', () => { if (!drag) { hover = null; tip.hidden = true; } });
-  cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.7, Math.min(4, zoom * (e.deltaY < 0 ? 1.12 : 0.89))); }, { passive: false });
   $('gIn').onclick = () => { zoom = Math.min(4, zoom * 1.3); };
   $('gOut').onclick = () => { zoom = Math.max(0.7, zoom / 1.3); };
   window.addEventListener('resize', () => { if (!intro.hidden) resize(); });
