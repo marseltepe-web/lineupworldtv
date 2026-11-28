@@ -906,8 +906,7 @@
   });
   svg.addEventListener('pointercancel', () => { drag = null; svg.classList.remove('drag'); });
   svg.addEventListener('pointerleave', () => { tip.hidden = true; });
-  svg.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey && full.w / vb.w <= 1.01 && e.deltaY > 0) return; e.preventDefault(); const [x, y] = toSvg(e); zoom(e.deltaY < 0 ? 1.25 : 0.8, x, y); }, { passive: false });
-  svg.addEventListener('dblclick', e => { const [x, y] = toSvg(e); zoom(2, x, y); });
+  // Harita fare tekerleği / çift tıklama ile büyümez; yalnızca + ve − düğmeleri büyütür.
   svg.addEventListener('keydown', e => { const tg = e.target.closest('[data-c]'); if (tg && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectCountry(tg.dataset.c, true); } });
   svg.addEventListener('focusin', e => { const tg = e.target.closest('[data-c]'); if (tg) { const b = tg.getBoundingClientRect(); showTip(tg, { clientX: b.left + b.width / 2, clientY: b.top }); } });
   svg.addEventListener('focusout', () => { tip.hidden = true; });
