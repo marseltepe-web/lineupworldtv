@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.lineupworldtv.app",
+    "sha256_cert_fingerprints": ["7D:10:57:64:DF:6F:C5:B8:94:20:19:6C:74:62:3E:EC:07:05:93:37:9C:9D:74:07:96:A0:A7:E0:B7:54:EA:6A"]
+  }
+}]
