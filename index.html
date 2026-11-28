@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LINEUP WORLD TV — Global TV Streaming</title>
+<meta name="description" content="LINEUP WORLD TV — watch free, publicly available live TV channels from every country in the world. 12,000+ channels, 180+ countries, 7 languages.">
+<link rel="canonical" href="https://lineupworldtv.com/">
+<meta name="application-name" content="LINEUP WORLD TV">
+<meta name="apple-mobile-web-app-title" content="LINEUP WORLD TV">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LINEUP WORLD TV">
+<meta property="og:url" content="https://lineupworldtv.com/">
+<meta property="og:description" content="Choose your country, watch the world. Free live TV from 180+ countries.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LINEUP WORLD TV — Global TV Streaming">
+<meta name="twitter:image" content="https://lineupworldtv.com/logo-full.jpg">
+<meta name="theme-color" content="#0b1122">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta property="og:title" content="LINEUP WORLD TV — Global TV Streaming">
+<meta property="og:image" content="https://lineupworldtv.com/logo-full.jpg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="catalog.js" as="script">
+</head>
+<body class="intro-open">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cinema" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20M2 15h20"/></symbol>
+  <symbol id="i-pip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="7" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-cast" viewBox="0 0 24 24"><path d="M2 16a5 5 0 0 1 5 5M2 12a9 9 0 0 1 9 9M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><circle cx="2.5" cy="20.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+<section class="intro" id="intro" aria-label="LINEUP WORLD TV">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="globe" role="img"></canvas>
+  <div class="intro-top">
+    <span class="brand"><img src="logo-mark.png" alt="" width="44" height="44"><span><b translate="no" class="notranslate">LINEUP WORLD<i class="tvb">TV</i></b><small data-i18n="tagline">Global TV Streaming</small></span></span>
+    <div class="intro-actions">
+      <select class="langsel" data-i18n-label="language"></select>
+      <button class="btn ghost" id="skipIntro" data-i18n="skip">All channels →</button>
+    </div>
+  </div>
+  <div class="intro-title">
+    <h1 data-i18n="introTitle">Choose your country, watch the world</h1>
+    <p id="introSub" data-i18n="introHint"></p>
+    <div class="isearch">
+      <input id="iq" type="search" data-i18n-ph="findCountry" data-i18n-label="findCountry" autocomplete="off">
+      <div class="isugg" id="isugg" hidden></div>
+    </div>
+  </div>
+  <div class="gtip" id="gtip" hidden></div>
+  <div class="gzoom">
+    <button class="btn ghost sm" id="gIn" data-i18n-label="zoomIn">+</button>
+    <button class="btn ghost sm" id="gOut" data-i18n-label="zoomOut">−</button>
+  </div>
+  <div class="pick" id="pick" hidden>
+    <div class="pick-head">
+      <span class="pflag" id="pFlag"></span>
+      <div><h2 id="pName"></h2><p id="pCount"></p></div>
+      <button class="x" id="pClose" data-i18n-label="close">×</button>
+    </div>
+    <div class="pchips" id="pChips"></div>
+    <button class="btn wide" id="pAll"></button>
+  </div>
+</section>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="LINEUP WORLD TV">
+    <img src="logo-mark.png" alt="" width="44" height="44">
+    <span><b translate="no" class="notranslate">LINEUP WORLD<i class="tvb">TV</i></b><small data-i18n="tagline">Global TV Streaming</small></span>
+  </a>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" data-i18n-ph="search" data-i18n-label="search" autocomplete="off">
+  </label>
+  <select class="langsel" data-i18n-label="language"></select>
+  <button id="globeBtn" class="btn ghost"><span aria-hidden="true">🌍</span> <span data-i18n="globe">Globe</span></button>
+  <button id="installBtn" class="btn ghost" hidden data-i18n="install">Install app</button>
+</header>
+
+<main class="layout">
+  <aside class="side" id="side">
+    <div class="side-head">
+      <div class="side-top">
+        <button id="sideGlobe" class="side-globe" hidden data-i18n-label="allCountries">🌍</button>
+        <h2 id="sideTitle">Countries</h2>
+      </div>
+      <input id="cq" type="search" autocomplete="off">
+    </div>
+    <nav id="countries" class="countries"></nav>
+  </aside>
+
+  <section class="content">
+    <section class="stage" id="stage">
+      <div class="screen-holder">
+        <div class="screen" id="screen">
+          <video id="video" playsinline controls autopictureinpicture x-webkit-airplay="allow"></video>
+          <div class="overlay" id="overlay">
+            <img class="globe-logo" src="logo-mark.png" alt="" aria-hidden="true">
+            <p id="overlayText" data-i18n="pick"></p>
+          </div>
+          <div class="osd" id="osd" hidden></div>
+          <div class="recdot" id="recDot" hidden><i></i><span id="recTime">00:00</span></div>
+          <button class="mini-x" id="miniClose" data-i18n-label="miniClose">×</button>
+        </div>
+      </div>
+      <div class="now">
+        <img id="nowLogo" alt="" hidden>
+        <div class="now-meta">
+          <span class="live" id="liveTag" hidden data-i18n="live">LIVE</span>
+          <h1 id="nowName" data-i18n="hero"></h1>
+          <p id="nowSub" data-i18n="loading"></p>
+          <p class="epg" id="epg" hidden></p>
+        </div>
+        <div class="now-actions">
+          <button id="favBtn" class="btn" hidden></button>
+          <button id="prevBtn" class="btn ghost" data-i18n-label="prev">‹</button>
+          <button id="nextBtn" class="btn ghost" data-i18n-label="nextCh">›</button>
+        </div>
+      </div>
+      <div class="toolbar" id="toolbar" hidden>
+        <select id="sources" data-i18n-label="sources"></select>
+        <select id="quality" data-i18n-label="quality" hidden></select>
+        <select id="audioSel" data-i18n-label="audio" hidden></select>
+        <select id="subsSel" data-i18n-label="subs" hidden></select>
+        <span class="sp"></span>
+        <button class="tb" id="cinemaBtn"><svg><use href="#i-cinema"/></svg><span data-i18n="cinema"></span></button>
+        <button class="tb" id="pipBtn" hidden><svg><use href="#i-pip"/></svg><span data-i18n="pip"></span></button>
+        <button class="tb" id="castBtn" hidden><svg><use href="#i-cast"/></svg><span data-i18n="cast"></span></button>
+        <button class="tb" id="recBtn"><svg><use href="#i-rec"/></svg><span id="recLbl" data-i18n="record"></span></button>
+        <button class="tb" id="infoBtn" aria-expanded="false"><svg><use href="#i-info"/></svg><span data-i18n="info"></span></button>
+        <button class="tb" id="reportBtn"><svg><use href="#i-flag"/></svg><span id="reportLbl" data-i18n="report"></span></button>
+      </div>
+      <div class="details" id="details" hidden></div>
+      <p class="note" id="note" hidden></p>
+    </section>
+
+    <section class="mapcard" id="mapcard">
+      <div class="map-head">
+        <div>
+          <h2 data-i18n="mapTitle">World map</h2>
+          <p id="mapHint" data-i18n="mapHint"></p>
+        </div>
+        <div class="map-tools">
+          <button class="btn ghost sm" id="zoomIn" data-i18n-label="zoomIn">+</button>
+          <button class="btn ghost sm" id="zoomOut" data-i18n-label="zoomOut">−</button>
+          <button class="btn ghost sm" id="zoomReset" data-i18n="worldBtn"></button>
+          <button class="btn ghost sm" id="mapToggle" aria-expanded="true" data-i18n="hide"></button>
+        </div>
+      </div>
+      <div class="map-wrap" id="mapWrap">
+        <svg id="map" role="img"></svg>
+        <div class="tip" id="tip" hidden></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+
+    <section class="favs" id="favs" hidden>
+      <div class="sec-head"><h2><span class="star">★</span> <span data-i18n="myFavs">My favourites</span></h2><p id="favHint"></p></div>
+      <div class="frow" id="favrow"></div>
+    </section>
+
+    <section class="featured" id="featured" hidden>
+      <h2 data-i18n="featured">Featured</h2>
+      <div class="frow" id="frow"></div>
+    </section>
+
+    <div class="tabs" id="tabs">
+      <button data-view="all" class="on" data-i18n="all"></button>
+      <button data-view="fav" data-i18n="favs"></button>
+      <button data-view="recent" data-i18n="recent"></button>
+      <button id="countryToggle" class="only-mobile" data-i18n="pickCountry"></button>
+      <span class="sp"></span>
+      <select id="langFilter" data-i18n-label="lang"></select>
+      <label class="tog"><input type="checkbox" id="onlyWorking"> <span data-i18n="onlyWorking"></span></label>
+      <button class="btn ghost sm" id="randomBtn"><svg class="ic"><use href="#i-dice"/></svg> <span data-i18n="random"></span></button>
+    </div>
+    <div class="chips" id="cats"></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <div id="more" class="more"></div>
+    <p class="keys" data-i18n="shortcuts"></p>
+  </section>
+</main>
+
+<div class="dlg" id="ownDlg" hidden>
+  <form class="dlg-box" id="ownForm" novalidate>
+    <h2 data-i18n="ownTitle">Add your own channel</h2>
+    <p class="dlg-hint" data-i18n="ownHint"></p>
+    <label><span data-i18n="ownName"></span><input id="ownName" maxlength="80" autocomplete="off" required></label>
+    <label><span data-i18n="ownUrl"></span><input id="ownUrl" type="url" inputmode="url" placeholder="https://…/playlist.m3u8" autocomplete="off" required></label>
+    <label><span data-i18n="ownCountry"></span><select id="ownCountry"></select></label>
+    <p class="dlg-err" id="ownErr" hidden data-i18n="ownBad"></p>
+    <div class="dlg-actions"><button type="button" class="btn ghost" id="ownCancel" data-i18n="cancel"></button><button type="submit" class="btn" data-i18n="save"></button></div>
+  </form>
+</div>
+
+<footer class="foot"><p data-i18n="foot"></p><p class="domain"><a href="https://lineupworldtv.com/">lineupworldtv.com</a> · © LINEUP WORLD TV</p></footer>
+
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="lib/hls.min.js"></script>
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="custom-channels.js"></script>
+<script src="globe-data.js"></script>
+<script src="app.js"></script>
+<script src="globe.js"></script>
+</body>
+</html>

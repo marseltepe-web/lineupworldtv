@@ -1,0 +1,35 @@
+{
+  "name": "LINEUP WORLD TV — Global TV Streaming",
+  "short_name": "LINEUP WORLD TV",
+  "description": "Watch free live TV from 180+ countries · lineupworldtv.com",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1122",
+  "theme_color": "#0b1122",
+  "lang": "en",
+  "categories": [
+    "entertainment",
+    "news"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/"
+}
