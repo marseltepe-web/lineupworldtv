@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=1920">
+<title>LINEUP WORLD TV — TV</title>
+<link rel="canonical" href="https://lineupworldtv.com/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#05070f">
+<link rel="stylesheet" href="tv.css">
+</head>
+<body>
+<div id="home">
+  <header class="th">
+    <img src="logo-mark.png" alt=""><b class="brand">LINEUP WORLD<i>TV</i></b>
+    <button class="fz hb" id="tCountry"></button>
+    <button class="fz hb" id="tFavs"><span data-i18n="favs"></span></button>
+    <button class="fz hb" id="tLang"></button>
+    <span class="clock" id="clock"></span>
+  </header>
+  <div id="rows"></div>
+  <p class="help" data-i18n="tvHelp"></p>
+</div>
+
+<div id="player" hidden>
+  <video id="tv" playsinline preload="auto"></video>
+  <div id="tstat"><div class="tlogo" id="tsLogo"></div><p id="tsTxt"></p></div>
+  <div id="osd">
+    <div class="tlogo" id="oLogo"></div>
+    <div class="otx"><span class="olive" data-i18n="live"></span><b id="oName"></b><small id="oSub"></small></div>
+    <div class="onum" id="oNum"></div>
+  </div>
+  <div id="tsound" hidden data-i18n="tvSound"></div>
+  <aside id="plist"><b id="plT"></b><div id="plB"></div></aside>
+</div>
+
+<div id="ovl" hidden><div class="ovb"><h2 id="ovT"></h2><div id="ovG"></div></div></div>
+
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="lib/hls.min.js"></script>
+<script src="custom-channels.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>

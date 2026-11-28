@@ -1,0 +1,70 @@
+/* LINEUP WORLD TV — televizyon arayüzü (1920x1080, kumanda ile) */
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#05070f;color:#f3f6fd;font:28px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;cursor:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+img{display:block}
+[hidden]{display:none!important}
+#home{position:absolute;inset:0;background:radial-gradient(1200px 700px at 75% -10%,#173371,transparent 70%),#05070f}
+.th{display:flex;align-items:center;gap:22px;padding:44px 80px 18px}
+.th img{width:64px;height:64px}
+.brand{font-weight:900;font-size:36px;letter-spacing:.03em;margin-inline-end:30px}
+.brand i{font-style:normal;background:linear-gradient(120deg,#22d8c6,#2f8bff);border-radius:8px;padding:0 9px;margin-inline-start:9px}
+.hb{display:flex;align-items:center;gap:12px;padding:12px 26px;border-radius:40px;background:rgba(255,255,255,.08);font-weight:700;font-size:26px}
+.hb img{width:40px;height:30px;border-radius:4px;object-fit:cover}
+.clock{margin-inline-start:auto;font-size:32px;font-weight:700;color:#b9c4de}
+#rows{position:absolute;left:0;right:0;top:140px;bottom:60px;overflow:hidden}
+#rowsIn{transition:transform .25s ease}
+.row{margin:10px 0 26px}
+.row h2{font-size:32px;font-weight:800;padding:0 80px;margin-bottom:14px}
+.track{display:flex;gap:26px;padding:12px 80px;transition:transform .25s ease}
+.tile{flex:none;width:300px}
+.tile .box{height:180px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:transform .15s,box-shadow .15s}
+.tile .box img.lg{max-width:76%;max-height:72%;object-fit:contain}
+.tile .box.ini{background:linear-gradient(135deg,#22d8c6,#2f8bff 60%,#3b4bff);font-size:56px;font-weight:900;color:#fff}
+.tile .box .fl{position:absolute;left:12px;bottom:12px;width:40px;height:30px;border-radius:4px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.tile b{display:block;margin-top:12px;font-size:25px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small{color:#8f9cbc;font-size:21px}
+.fz.f{outline:none}
+.hb.f{background:#fff;color:#0b1122;transform:scale(1.06)}
+.tile.f .box{transform:scale(1.1);box-shadow:0 0 0 6px #22d8c6,0 20px 50px rgba(34,216,198,.35)}
+.tile.f b{color:#22d8c6}
+.help{position:absolute;left:80px;bottom:24px;color:#6f7b98;font-size:22px}
+/* oynatıcı */
+#player{position:absolute;inset:0;background:#000}
+#tv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+iframe.yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+#tstat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;background:radial-gradient(circle,#13254d,#000 70%);transition:opacity .3s}
+#tstat.hide{opacity:0}
+#tstat p{font-size:32px;color:#d4dcf0}
+.tlogo{width:220px;height:150px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tlogo img{max-width:80%;max-height:76%;object-fit:contain}
+.tlogo.ini{background:linear-gradient(135deg,#22d8c6,#2f8bff 60%,#3b4bff);font-size:60px;font-weight:900;color:#fff}
+#osd{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:36px;padding:60px 80px 56px;background:linear-gradient(transparent,rgba(0,0,0,.85));transition:opacity .35s,transform .35s}
+#osd.hide{opacity:0;transform:translateY(40px)}
+#osd .tlogo{width:180px;height:120px}
+.otx{flex:1;min-width:0}
+.olive{display:inline-block;background:#ff3b30;color:#fff;font-weight:800;font-size:20px;letter-spacing:.08em;border-radius:6px;padding:2px 10px;margin-bottom:8px}
+#oName{display:block;font-size:48px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#oSub{display:flex;align-items:center;gap:12px;font-size:28px;color:#cfd8ee}
+#oSub img{width:40px;height:30px;border-radius:4px}
+.onum{font-size:64px;font-weight:900;color:#22d8c6;font-variant-numeric:tabular-nums}
+#tsound{position:absolute;top:50px;left:50%;transform:translateX(-50%);background:rgba(10,14,26,.8);padding:16px 34px;border-radius:40px;font-weight:700;font-size:28px}
+#plist{position:absolute;top:0;bottom:0;right:0;width:640px;background:rgba(8,12,24,.94);padding:50px 40px;transform:translateX(105%);transition:transform .25s;overflow:hidden}
+#plist.on{transform:none}
+#plist>b{display:block;font-size:34px;font-weight:900;margin-bottom:20px}
+.pli{display:flex;align-items:center;gap:20px;padding:14px 18px;border-radius:16px;font-size:27px;font-weight:600}
+.pli .n{color:#7f8bab;width:64px;font-variant-numeric:tabular-nums}
+.pli.on{color:#22d8c6}
+.pli.f{background:#fff;color:#0b1122}
+/* katman (ülke/dil seçimi) */
+#ovl{position:absolute;inset:0;background:rgba(3,5,12,.92);z-index:10}
+.ovb{position:absolute;inset:60px 80px}
+.ovb h2{font-size:42px;font-weight:900;margin-bottom:30px}
+#ovG{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;transition:transform .2s}
+.oi{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.07);font-size:26px;font-weight:700;text-align:start;white-space:nowrap;overflow:hidden}
+.oi img{width:48px;height:36px;border-radius:5px;object-fit:cover;flex:none}
+.oi small{margin-inline-start:auto;color:#8f9cbc;font-weight:600;font-size:21px}
+.oi.f{background:#fff;color:#0b1122;transform:scale(1.04)}
+.oi.f small{color:#4b5675}
+[dir=rtl] #plist{right:auto;left:0;transform:translateX(-105%)}
+[dir=rtl] #plist.on{transform:none}

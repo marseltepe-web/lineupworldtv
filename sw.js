@@ -1,6 +1,6 @@
 // LINEUP WORLD TV service worker: uygulama kabuğunu önbelleğe alır; kanal kataloğunu önce önbellekten verip arka planda tazeler.
-const SHELL = 'lwtv-shell-v18', DATA = 'lwtv-data-v4';
-const FILES = ['./', 'index.html', 'style.css', 'config.js', 'custom-channels.js', 'i18n.js', 'app.js', 'globe.js', 'globe-data.js',
+const SHELL = 'lwtv-shell-v19', DATA = 'lwtv-data-v4';
+const FILES = ['./', 'index.html', 'style.css', 'app.html', 'm.css', 'm.js', 'tv.html', 'tv.css', 'tv.js', 'config.js', 'custom-channels.js', 'i18n.js', 'app.js', 'globe.js', 'globe-data.js',
   'lib/hls.min.js', 'lib/d3-array.min.js', 'lib/d3-geo.min.js', 'lib/topojson-client.min.js',
   'favicon.png', 'logo-mark.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'logo.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); self.skipWaiting(); });

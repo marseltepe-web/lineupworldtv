@@ -2,6 +2,7 @@
 <html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<script>/* telefonlarda uygulama görünümü */try{var q=location.search;if(/[?&]full=1/.test(q))localStorage.setItem('wc_full','1');if(!localStorage.getItem('wc_full')){if(/SmartTV|SMART-TV|Tizen|Web0S|WebOS|NetCast|BRAVIA|AFT[A-Z]|Android TV|GoogleTV|HbbTV|Viera|AppleTV|CrKey|Large Screen/i.test(navigator.userAgent))location.replace('tv.html');else if(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600)location.replace('app.html'+location.hash)}}catch(e){}</script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LINEUP WORLD TV — Global TV Streaming</title>
@@ -206,7 +207,7 @@
   </form>
 </div>
 
-<footer class="foot"><p data-i18n="foot"></p><p class="domain"><a href="https://lineupworldtv.com/">lineupworldtv.com</a> · <a href="mailto:info@lineupworldtv.com" data-i18n="contact"></a> · <a href="about.html" data-i18n="aboutLink"></a> · © LINEUP WORLD TV</p></footer>
+<footer class="foot"><p data-i18n="foot"></p><p class="domain"><a href="https://lineupworldtv.com/">lineupworldtv.com</a> · <a href="mailto:info@lineupworldtv.com" data-i18n="contact"></a> · <a href="about.html" data-i18n="aboutLink"></a> · <a href="app.html" onclick="try{localStorage.removeItem('wc_full')}catch(e){}">📱 App</a> · © LINEUP WORLD TV</p></footer>
 
 <script src="config.js"></script>
 <script src="i18n.js"></script>

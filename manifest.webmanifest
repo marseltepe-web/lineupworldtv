@@ -1,17 +1,18 @@
 {
-  "name": "LINEUP WORLD TV — Global TV Streaming",
+  "name": "LINEUP WORLD TV — Live TV from 180+ countries",
   "short_name": "LINEUP WORLD TV",
-  "description": "Watch free live TV from 180+ countries · lineupworldtv.com",
-  "start_url": "/",
+  "description": "Watch free live TV from 180+ countries. Swipe through 12,000+ channels: news, sports, movies, music and kids. 16 languages.",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1122",
-  "theme_color": "#0b1122",
+  "background_color": "#05070f",
+  "theme_color": "#05070f",
   "lang": "en",
   "categories": [
     "entertainment",
-    "news"
+    "news",
+    "sports"
   ],
   "icons": [
     {
@@ -31,5 +32,75 @@
       "purpose": "maskable"
     }
   ],
-  "id": "/"
+  "id": "/",
+  "display_override": [
+    "standalone",
+    "fullscreen"
+  ],
+  "dir": "auto",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Live TV",
+      "short_name": "Live",
+      "url": "/app.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Full website",
+      "short_name": "Website",
+      "url": "/?full=1",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "store/shot-1.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Swipe through live channels"
+    },
+    {
+      "src": "store/shot-2.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Explore countries and categories"
+    },
+    {
+      "src": "store/shot-3.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Search 12,000+ channels"
+    },
+    {
+      "src": "store/shot-4.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Your favourites"
+    },
+    {
+      "src": "store/wide-1.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Choose your country on the 3D globe"
+    }
+  ]
 }
