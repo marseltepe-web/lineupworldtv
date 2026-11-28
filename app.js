@@ -138,7 +138,9 @@
     state.langNames = cat.langs || {};
     for (const [code0, name] of cat.countries) { const code = normCC(code0); if (!state.countries.has(code)) state.countries.set(code, { code, name, n: 0 }); }
     const catCount = {};
+    const hidden = new Set((C.hide || []).map(String));
     for (const [id, name, country0, cats, logo, langs, website, st, alt] of cat.ch) {
+      if (hidden.has(id)) continue;
       const country = normCC(country0);
       const streams = st.map(([url, q, lb, ref, ua]) => ({ url, q, lb, ref, ua }));
       const ch = {
@@ -642,6 +644,10 @@
     state.failed[c.id] = Date.now(); store.set('failed', state.failed);
     if (C.reportUrl) {
       try { fetch(C.reportUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: c.id, name: c.name, country: c.country, url: state.attempts[state.attempt]?.url || '', lang: I.lang, ua: navigator.userAgent, time: new Date().toISOString() }) }); } catch {}
+    } else if (C.reportEmail) {
+      const subj = `${t('reportMail')}: ${c.name} (${c.id})`;
+      const body = `${t('reportMail')}\n\nChannel: ${c.name}\nID: ${c.id}\nCountry: ${c.country || '-'}\nStream: ${state.attempts[state.attempt]?.url || '-'}\nPage: ${location.href}\nBrowser: ${navigator.userAgent}\nTime: ${new Date().toISOString()}\n`;
+      try { location.href = `mailto:${C.reportEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`; } catch {}
     }
     updateReport();
   };
