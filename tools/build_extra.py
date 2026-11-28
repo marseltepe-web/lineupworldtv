@@ -8,7 +8,7 @@ ve extra.json üretir. Kullanım:
 import json, os, re, sys, unicodedata
 src, out = sys.argv[1], sys.argv[2]
 FIX = {'uk': 'GB', 'int': None}
-ADULT = re.compile(r'\b(xxx|adult|porn|erotic|18\+|sex)\b', re.I)
+ADULT = re.compile(r'(xxx|adult|porn|erotic|erotik|sexy|\bsex\b|18\+|playboy|hustler|desire|naughty|nude|fetish)', re.I)
 def slug(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
     return re.sub(r'[^A-Za-z0-9]+', '', s)[:40] or 'tv'

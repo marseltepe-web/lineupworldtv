@@ -90,6 +90,16 @@ for (cc, low), g in groups.items():
     used_cats.add('general')
     out_ch.append(['x:' + cc + ':' + slug(g['n']), g['n'], cc, ['general'], '', [], '', g['st'], []])
 
+# aile dostu: yetişkin / riskli adlı kanallar hiç alınmaz
+RISKY = re.compile(r'(xxx|porn|erotic|erotik|adult|sexy|\bsex\b|playboy|hustler|brazzers|penthouse|dorcel|redlight|nsfw|18\+|\+18|desire|naughty|fetish|nude|striptease|kamasutra)', re.I)
+out_ch = [c for c in out_ch if not RISKY.search(c[1] + ' ' + c[0])]
+# telif riski: şifreli (paralı) spor kanalları alınmaz; ücretsiz/yasal olanlar kalır
+PAID = re.compile(r'(bein ?sports?|\bs sport|sky ?sports?|\bdazn|\bespn|eurosport|tnt sports|canal\+ ?sport|golf \+|movistar|premier sports|arena ?sport|setanta|digi ?sport|polsat sport|\bmatch!|sport ?tv ?\d|sport ?tv\+|fox sports|supersport|max ?sport \d|prima (sport )?ppv|\b5 ?(max|sport)\b|win\+ ?futbol|tigo sports|viju\+ ?sport|l1 ?max|bicolor\+|sport extra|nova ?sport|diema sport|ssc sport|ad sports premium|alkass|tivibu spor|exxen ?spor|\btod\b|lig ?tv|smart ?spor|osn sports|bt sport|sportklub|sport klub|cosmote sport|nova sports|showtime sports)', re.I)
+FREE = re.compile(r'(xtra|pluto|ringside|ocho|sky sport news\b(?!.*uk)|women)', re.I)
+def paid(name, cid=''):
+    if FREE.search(name) and not (cid.endswith('.uk') and 'news' in name.lower()): return False
+    return bool(PAID.search(name)) or cid == '5Plus.il'
+out_ch = [c for c in out_ch if not paid(c[1], c[0])]
 out_ch.sort(key=lambda c: c[1].lower())
 cat = {
     'v': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'),
