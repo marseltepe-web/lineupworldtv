@@ -1,0 +1,33 @@
+name: Kanal kataloğunu güncelle
+on:
+  schedule:
+    - cron: '17 3 * * *'   # her gün 03:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: iptv-org verisini indir
+        run: |
+          mkdir -p /tmp/api
+          for f in channels streams feeds logos countries categories blocklist languages; do
+            curl -fsSL -o /tmp/api/$f.json https://iptv-org.github.io/api/$f.json
+          done
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/iptv-org/iptv.git /tmp/iptv
+          (cd /tmp/iptv && git sparse-checkout set streams)
+      - name: Kataloğu üret
+        run: |
+          python3 tools/build_extra.py /tmp/iptv/streams extra.json
+          python3 tools/build_catalog.py /tmp/api extra.json catalog.js
+      - name: Yayınları dene (çalışmayanları işaretle)
+        run: python3 tools/check_streams.py catalog.js 128 10
+      - name: Değiştiyse kaydet
+        run: |
+          git config user.name "lineupworldtv-bot"
+          git config user.email "lineupworldtv-bot@users.noreply.github.com"
+          git add catalog.js extra.json
+          git diff --cached --quiet || (git commit -m "Kanal kataloğu güncellendi" && git push)
