@@ -1,5 +1,5 @@
 // LINEUP WORLD TV service worker: uygulama kabuğunu önbelleğe alır; kanal kataloğunu önce önbellekten verip arka planda tazeler.
-const SHELL = 'lwtv-shell-v22', DATA = 'lwtv-data-v4';
+const SHELL = 'lwtv-shell-v23', DATA = 'lwtv-data-v4';
 const FILES = ['./', 'index.html', 'style.css', 'app.html', 'm.css', 'm.js', 'tv.html', 'tv.css', 'tv.js', 'config.js', 'custom-channels.js', 'i18n.js', 'app.js', 'globe.js', 'globe-data.js',
   'lib/hls.min.js', 'lib/d3-array.min.js', 'lib/d3-geo.min.js', 'lib/topojson-client.min.js',
   'favicon.png', 'logo-mark.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'logo.svg'];

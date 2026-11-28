@@ -794,7 +794,18 @@
     const pool = (state.list.length ? state.list : state.channels).filter(playable);
     const c = pool[(Math.random() * pool.length) | 0]; if (c) { play(c); $('#stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   };
-  let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; renderGrid(); }, 180); });
+  // Üst arama: tüm dünyada arar, filtreleri sıfırlar ve sonuçları ekrana getirir
+  function showResults() {
+    const top = el.count.getBoundingClientRect().top, hh = ($('.top')?.offsetHeight || 70) + 8;
+    if (top < hh || top > innerHeight * 0.6) scrollTo({ top: scrollY + top - hh - 8, behavior: 'smooth' });
+  }
+  let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => {
+    const v = e.target.value, was = state.q.trim();
+    state.q = v;
+    if (v.trim() && !was) { if (state.view !== 'all') { state.view = 'all'; setTab('all'); } state.cat = 'all'; state.lang = 'all'; renderCats(); }
+    renderGrid(); if (v.trim()) showResults();
+  }, 220); });
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(qt); state.q = e.target.value; renderGrid(); if (state.q.trim()) showResults(); } });
   $('#cq').addEventListener('input', e => renderCountries(e.target.value));
   document.addEventListener('keydown', e => {
     if (e.target.matches('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
